@@ -124,6 +124,8 @@ Open **The Codex** for a quick reference to common WCAG color and contrast requi
 
 6. Open `http://localhost:3000` in your browser.
 
+---
+
 ### Main Project Files
 
 ```text
@@ -133,6 +135,7 @@ public/
 ├── app.js          Contrast checker and Palette Oracle interface logic
 server.js           Express server, OpenAI request, and palette validation
 .env.example        Environment-variable template
+```
 
 ---
 
