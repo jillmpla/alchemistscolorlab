@@ -1,0 +1,1014 @@
+<!doctype html>
+
+<!-- ==========================================================================
+     ALCHEMIST'S COLOR LAB DOCUMENT
+
+     01. Document head
+     02. Accessibility helpers and ambient decoration
+     03. Site header and navigation
+     04. Introductory hero
+     05. Contrast Cauldron
+     06. Palette Oracle
+     07. WCAG Codex
+     08. Footer and information dialogs
+     ========================================================================== -->
+
+<html lang="en">
+  <head>
+    <!-- =====================================================================
+         DOCUMENT HEAD: metadata, favicon, stylesheet, and client script
+         ===================================================================== -->
+    <meta charset="utf-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+      >
+
+    <meta
+      name="description"
+      content="Alchemist's Color Lab is a playful WCAG 2.2 color contrast checker for accessible interface palettes."
+      >
+
+    <meta name="theme-color" content="#171023">
+
+    <title>Alchemist's Color Lab</title>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+      /* ================================================================
+      Decorative section dividers
+      ================================================================ */
+
+      .medieval-divider {
+      width: min(96vw, 1600px);
+      margin: clamp(3rem, 5vw, 5rem) auto;
+      padding-inline: 0;
+      }
+
+      .medieval-divider svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      }
+
+      @media (max-width: 720px) {
+      .medieval-divider {
+      width: calc(100% - 1rem);
+      margin: 2.25rem auto;
+      }
+      }
+    </style>
+
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <!-- =====================================================================
+         PAGE FRAME: accessibility helpers, background decoration, and layout
+         ===================================================================== -->
+    <!-- Accessibility: keyboard users can skip directly to the main content -->
+    <a class="skip-link" href="#main-content">
+      Skip to the cauldron
+    </a>
+    <!-- Decorative background stars; hidden from assistive technology -->
+    <div aria-hidden="true" class="ambient">
+      <span class="star star--1">
+      </span>
+      <span class="star star--2">
+      </span>
+      <span class="star star--3">
+      </span>
+      <span class="star star--4">
+      </span>
+    </div>
+    <!-- Site header: brand and primary navigation -->
+    <!-- =====================================================================
+       SITE HEADER: brand identity and primary navigation
+       ===================================================================== -->
+    <header class="site-header">
+      <a aria-label="Alchemist's Color Lab home" class="brand" href="#top">
+        <span aria-hidden="true" class="brand__mark">
+          <svg aria-hidden="true" role="img" viewbox="0 0 64 64">
+            <!-- Potion-bottle brand mark -->
+            <path d="M24 6h16v8l-4 5v5.5c8.4 2.1 14 9.7 14 18.5 0 10.5-8.5 19-19 19S12 53.5 12 43c0-8.8 5.6-16.4 14-18.5V19l-4-5V6h2Z">
+            </path>
+            <path class="bottle-liquid" d="M17 42c4.5-3.4 9-4.8 13.5-4.1 5.1.8 9.1 4.2 16.5 2.7V43c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-.3 0-.7.1-1Z">
+            </path>
+            <circle class="bottle-bubble" cx="26" cy="45" r="2.4">
+            </circle>
+            <circle class="bottle-bubble" cx="36" cy="49" r="1.8">
+            </circle>
+          </svg>
+        </span>
+        <span>
+          <strong>
+            Alchemist's Color Lab
+          </strong>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation" class="header-actions">
+        <a class="nav-pill" href="#lab">
+          <strong>
+            The Contrast Cauldron
+          </strong>
+          <small>
+            Brew and check colors
+          </small>
+        </a>
+        <a class="nav-pill" href="#oracle">
+          <strong>
+            The Palette Oracle
+          </strong>
+          <small>
+            Conjure with AI
+          </small>
+        </a>
+        <a class="nav-pill" href="#codex">
+          <strong>
+            The Codex
+          </strong>
+          <small>
+            Consult WCAG
+          </small>
+        </a>
+      </nav>
+    </header>
+    <!-- Main application content -->
+    <!-- =====================================================================
+       MAIN CONTENT: Contrast Cauldron, Palette Oracle, and WCAG Codex
+       ===================================================================== -->
+    <main id="main-content">
+      <!-- Introductory hero card -->
+      <section aria-labelledby="hero-title" class="hero" id="top">
+        <div class="hero-card">
+          <div>
+            <h1 id="hero-title">
+              Color Alchemy for Everyone
+            </h1>
+            <p>
+              Brew clearer color combinations, uncover contrast problems, summon accessible palettes with the power of AI, and consult the ancient WCAG guide.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Contrast Cauldron: manual WCAG contrast checker -->
+      <!-- =====================================================================
+         CONTRAST CAULDRON: color inputs, preview, results, and repair tools
+         ===================================================================== -->
+      <section aria-labelledby="lab-title" class="lab-shell" id="lab">
+        <div class="section-heading">
+          <div class="section-heading__title cauldron-heading__title">
+            <span aria-hidden="true" class="section-heading__icon cauldron-heading__icon">
+              <svg viewbox="0 0 72 72">
+                <!-- Animated miniature cauldron with rising enchanted steam -->
+                <g class="title-cauldron">
+                  <path class="title-cauldron__steam title-cauldron__steam--one" d="M27 23C21 18 31 14 27 8">
+                  </path>
+                  <path class="title-cauldron__steam title-cauldron__steam--two" d="M38 22C44 16 34 13 39 6">
+                  </path>
+                  <path class="title-cauldron__steam title-cauldron__steam--three" d="M48 25C54 21 48 17 52 12">
+                  </path>
+                  <path class="title-cauldron__handle" d="M17 35C8 35 8 48 17 48M55 35C64 35 64 48 55 48">
+                  </path>
+                  <path class="title-cauldron__pot" d="M15 31
+                    C15 27 19 25 24 25
+                    H48
+                    C53 25 57 27 57 31
+                    L54 48
+                    C52 58 45 63 36 63
+                    C27 63 20 58 18 48Z">
+                  </path>
+                  <path class="title-cauldron__rim" d="M18 30C27 34 45 34 54 30">
+                  </path>
+                  <path class="title-cauldron__potion" d="M20 32C28 35 44 35 52 32">
+                  </path>
+                  <circle class="title-cauldron__bubble title-cauldron__bubble--one" cx="29" cy="29" r="2">
+                  </circle>
+                  <circle class="title-cauldron__bubble title-cauldron__bubble--two" cx="43" cy="31" r="1.6">
+                  </circle>
+                  <path class="title-cauldron__feet" d="M25 59L21 66M47 59L51 66">
+                  </path>
+                </g>
+              </svg>
+            </span>
+            <h2 id="lab-title">
+              The Contrast Cauldron
+            </h2>
+          </div>
+          <p>
+            Brew colors and check if they meet WCAG.
+          </p>
+        </div>
+        <div class="lab-grid">
+          <!-- Color inputs for foreground and background values -->
+          <form class="ingredient-panel parchment" id="color-form">
+            <fieldset>
+              <legend>
+                Choose your ingredients
+              </legend>
+              <div class="ingredient">
+                <div class="ingredient__heading">
+                  <span class="ingredient__number">
+                    I
+                  </span>
+                  <div>
+                    <label for="foreground">
+                      Ink essence
+                    </label>
+                    <small>
+                      Text or foreground
+                    </small>
+                  </div>
+                </div>
+                <div class="color-row">
+                  <input aria-label="Choose foreground color" id="foreground-picker" type="color" value="#F6E7B0"/>
+                  <div class="hex-control">
+                    <span aria-hidden="true">
+                      #
+                    </span>
+                    <input aria-describedby="foreground-error" autocomplete="off" id="foreground" inputmode="text" maxlength="6" name="foreground" value="F6E7B0"/>
+                    <button class="copy-button" data-copy="foreground" type="button">
+                      Copy
+                    </button>
+                  </div>
+                </div>
+                <p aria-live="polite" class="field-error" id="foreground-error">
+                </p>
+              </div>
+              <button class="swap-button" id="swap-colors" type="button">
+                <span aria-hidden="true">
+                  ⇅
+                </span>
+                Swap ingredients
+              </button>
+              <div class="ingredient">
+                <div class="ingredient__heading">
+                  <span class="ingredient__number">
+                    II
+                  </span>
+                  <div>
+                    <label for="background">
+                      Base tincture
+                    </label>
+                    <small>
+                      Surface or background
+                    </small>
+                  </div>
+                </div>
+                <div class="color-row">
+                  <input aria-label="Choose background color" id="background-picker" type="color" value="#241733"/>
+                  <div class="hex-control">
+                    <span aria-hidden="true">
+                      #
+                    </span>
+                    <input aria-describedby="background-error" autocomplete="off" id="background" inputmode="text" maxlength="6" name="background" value="241733"/>
+                    <button class="copy-button" data-copy="background" type="button">
+                      Copy
+                    </button>
+                  </div>
+                </div>
+                <p aria-live="polite" class="field-error" id="background-error">
+                </p>
+              </div>
+            </fieldset>
+          </form>
+          <!-- Live visual preview and calculated contrast result -->
+          <section aria-label="Live potion preview and contrast result" class="cauldron-stage">
+            <div aria-hidden="true" class="hanging-sign">
+              LIVE BREW
+            </div>
+            <div aria-hidden="true" class="cauldron-wrap">
+              <div class="steam steam--1">
+              </div>
+              <div class="steam steam--2">
+              </div>
+              <div class="steam steam--3">
+              </div>
+              <div class="cauldron">
+                <div class="potion" id="potion">
+                  <span class="bubble bubble--1">
+                  </span>
+                  <span class="bubble bubble--2">
+                  </span>
+                  <span class="bubble bubble--3">
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div aria-atomic="true" aria-live="polite" class="result-card">
+              <p class="result-card__kicker">
+                Potion potency
+              </p>
+              <div class="ratio" id="ratio">
+                10.99
+                <span>
+                  :1
+                </span>
+              </div>
+              <h3 id="verdict">
+                Potion Master's Elixir
+              </h3>
+              <p id="verdict-copy">
+                Excellent contrast for normal text.
+              </p>
+            </div>
+            <div class="sample-card" id="sample-card">
+              <p class="sample-card__label">
+                Specimen preview
+              </p>
+              <h3>
+                The moonwort blooms at midnight.
+              </h3>
+              <p>
+                Readable text should remain clear without requiring perfect vision or ideal lighting.
+              </p>
+              <div class="preview-button-wrap">
+                <button class="preview-button" disabled="" type="button">
+                  Examine recipe
+                </button>
+              </div>
+            </div>
+          </section>
+          <!-- Pass/fail results, repair suggestion, and formula details -->
+          <aside aria-labelledby="results-title" class="results-panel parchment">
+            <div class="results-panel__heading">
+              <div>
+                <h2 id="results-title">
+                  WCAG seals
+                </h2>
+              </div>
+              <span aria-hidden="true" class="rank-seal" id="rank-seal">
+                AAA
+              </span>
+            </div>
+            <div class="checks" id="checks">
+            </div>
+            <div class="repair-box" id="repair-box">
+              <div>
+                <span aria-hidden="true" class="repair-box__icon">
+                  ✧
+                </span>
+                <div>
+                  <h3>
+                    Alchemist's adjustment
+                  </h3>
+                  <p id="repair-copy">
+                    This recipe already passes every contrast test shown.
+                  </p>
+                </div>
+              </div>
+              <button hidden="" id="repair-button" type="button">
+                Repair this brew
+              </button>
+            </div>
+            <p class="formula-note" role="note">
+              <strong>
+                Contrast ratio:
+              </strong>
+              WCAG compares the lighter and darker relative luminance values using:
+              <code>
+                (L1 + 0.05) / (L2 + 0.05)</code>
+              </p>
+            </aside>
+          </div>
+        </section>
+        <!-- Decorative divider between major sections -->
+        <div aria-hidden="true" class="medieval-divider">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            viewBox="0 0 1000 96"
+            >
+            <defs>
+              <lineargradient id="dividerFlowOne" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stop-color="#d97732" stop-opacity="0">
+                </stop>
+                <stop offset="18%" stop-color="#d97732" stop-opacity=".34">
+                </stop>
+                <stop offset="42%" stop-color="#f3c969" stop-opacity=".8">
+                </stop>
+                <stop offset="50%" stop-color="#f8edc9" stop-opacity=".98">
+                </stop>
+                <stop offset="58%" stop-color="#f3c969" stop-opacity=".8">
+                </stop>
+                <stop offset="82%" stop-color="#d97732" stop-opacity=".34">
+                </stop>
+                <stop offset="100%" stop-color="#d97732" stop-opacity="0">
+                </stop>
+              </lineargradient>
+
+              <filter height="340%" id="dividerGlowOne" width="150%" x="-25%" y="-120%">
+                <fegaussianblur result="softGlow" stddeviation="1.1">
+                </fegaussianblur>
+                <femerge>
+                  <femergenode in="softGlow">
+                  </femergenode>
+                  <femergenode in="SourceGraphic">
+                  </femergenode>
+                </femerge>
+              </filter>
+
+              <path
+                id="dividerFlourishOne"
+                d="
+                M0 48
+                C110 48 196 48 270 47
+                C318 46 339 23 368 18
+                C397 13 423 26 425 45
+                C427 64 409 78 389 75
+                C369 72 357 55 364 41
+                C371 27 389 27 399 38
+                C410 50 404 66 389 68
+                C371 70 359 55 347 43
+                C334 31 318 35 316 49
+                C314 63 329 73 346 68
+                C369 62 390 47 416 47
+                C442 47 462 60 486 48
+                "
+                >
+              </path>
+            </defs>
+
+            <g
+              fill="none"
+              stroke="url(#dividerFlowOne)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              vector-effect="non-scaling-stroke"
+              >
+              <use href="#dividerFlourishOne">
+              </use>
+              <use href="#dividerFlourishOne" transform="translate(1000 0) scale(-1 1)">
+              </use>
+            </g>
+
+            <g filter="url(#dividerGlowOne)">
+              <path
+                d="
+                M500 17
+                C502 30 508 39 519 44
+                C508 49 502 58 500 73
+                C498 58 492 49 481 44
+                C492 39 498 30 500 17Z
+                "
+                fill="#f3c969"
+                >
+              </path>
+            </g>
+          </svg>
+        </div>
+        <!-- Palette Oracle: AI-assisted accessible palette generator -->
+        <!-- =====================================================================
+         PALETTE ORACLE: AI-assisted palette request and generated results
+         ===================================================================== -->
+      <section aria-labelledby="oracle-title" class="oracle-section" id="oracle">
+          <div class="section-heading">
+            <div>
+              <h2 id="oracle-title">
+                The Palette Oracle
+              </h2>
+            </div>
+            <p>
+              Conjure an accessible color palette.
+            </p>
+          </div>
+          <div class="oracle-grid">
+            <!-- Palette request form -->
+            <form class="oracle-form parchment" id="oracle-form">
+              <div class="oracle-intro">
+                <span aria-hidden="true" class="oracle-orb">
+                  <svg viewbox="0 0 96 96">
+                    <!-- Animated oracle orb illustration -->
+                    <g class="oracle-orb__float">
+                      <!-- Shadow beneath the orb -->
+                      <ellipse class="oracle-orb__shadow" cx="48" cy="84" rx="22" ry="5">
+                      </ellipse>
+                      <!-- Outer glass sphere -->
+                      <circle class="oracle-orb__glass" cx="48" cy="43" r="31">
+                      </circle>
+                      <!-- Inner magical mist -->
+                      <path class="oracle-orb__mist oracle-orb__mist--one" d="M24 45
+                        C31 33 42 31 52 36
+                        C62 41 67 38 72 32
+                        C70 50 60 61 47 62
+                        C34 63 26 56 24 45Z">
+                      </path>
+                      <path class="oracle-orb__mist oracle-orb__mist--two" d="M29 51
+                        C38 44 47 47 54 51
+                        C61 55 66 53 70 49
+                        C65 62 54 69 42 66
+                        C34 64 30 59 29 51Z">
+                      </path>
+                      <!-- Center oracle glyph -->
+                      <g class="oracle-orb__glyph">
+                        <circle class="oracle-orb__glyph-ring" cx="48" cy="43" r="12">
+                        </circle>
+                        <path class="oracle-orb__star" d="M48 29
+                          L51 38
+                          L60 41
+                          L51 44
+                          L48 53
+                          L45 44
+                          L36 41
+                          L45 38Z">
+                        </path>
+                      </g>
+                      <!-- Glass highlight -->
+                      <path class="oracle-orb__highlight" d="M29 27
+                        C35 18 48 14 58 18">
+                      </path>
+                      <!-- Floating sparks -->
+                      <path class="oracle-orb__spark oracle-orb__spark--one" d="M19 27l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z">
+                      </path>
+                      <path class="oracle-orb__spark oracle-orb__spark--two" d="M77 18l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z">
+                      </path>
+                      <circle class="oracle-orb__dot oracle-orb__dot--one" cx="80" cy="48" r="2">
+                      </circle>
+                      <circle class="oracle-orb__dot oracle-orb__dot--two" cx="17" cy="52" r="1.7">
+                      </circle>
+                    </g>
+                  </svg>
+                </span>
+                <div>
+                  <h3>
+                    Describe your brew
+                  </h3>
+                  <p>
+                    Describe the look you want. Add an anchor color only when needed.
+                  </p>
+                </div>
+              </div>
+              <label for="palette-mood">
+                Palette mood
+              </label>
+              <textarea id="palette-mood" maxlength="220" name="mood" placeholder="Example: a moonlit herbarium filled with glowing plants" required="" rows="3"></textarea>
+              <div class="anchor-option">
+                <label class="checkbox-label" for="use-anchor">
+                  <input id="use-anchor" name="useAnchor" type="checkbox"/>
+                  <span>
+                    Use an anchor color
+                  </span>
+                </label>
+                <div class="anchor-panel" hidden="" id="anchor-panel">
+                  <label for="anchor-color">
+                    Anchor color
+                  </label>
+                  <div class="anchor-control">
+                    <input aria-label="Choose anchor color" id="anchor-picker" type="color" value="#7A4AA8"/>
+                    <div class="anchor-hex">
+                      <span aria-hidden="true">
+                        #
+                      </span>
+                      <input aria-describedby="anchor-error" autocomplete="off" id="anchor-color" inputmode="text" maxlength="6" name="anchorColor" onfocus="this.select()" spellcheck="false" value="7A4AA8"/>
+                    </div>
+                  </div>
+                  <p aria-live="polite" class="field-error" id="anchor-error">
+                  </p>
+                </div>
+              </div>
+              <button class="oracle-button" id="oracle-button" type="submit">
+                <span>
+                  Consult the Palette Oracle
+                </span>
+              </button>
+              <div aria-live="polite" class="oracle-status" id="oracle-status" role="status">
+              </div>
+            </form>
+            <!-- Generated palette results; hidden until a palette is returned -->
+            <section aria-labelledby="oracle-result-title" class="oracle-result" hidden="" id="oracle-result">
+              <div class="oracle-result__heading">
+                <div>
+                  <h3 id="oracle-result-title">
+                    A palette awaits
+                  </h3>
+                  <p id="oracle-story">
+                  </p>
+                </div>
+              </div>
+              <div class="palette-vials" id="palette-vials">
+              </div>
+              <div class="palette-preview" id="palette-preview">
+                <div class="palette-preview__nav">
+                  <strong id="preview-brand">
+                    The Arcane Archive
+                  </strong>
+                  <button id="preview-nav-button" type="button" disabled>
+                    Enter vault
+                  </button>
+                </div>
+                <div class="palette-preview__body">
+                  <p class="eyebrow" id="preview-kicker">
+                    Newly catalogued
+                  </p>
+                  <h4 id="preview-heading">
+                    Knowledge should never hide in shadow.
+                  </h4>
+                  <p id="preview-copy">
+                    A live preview of the generated palette.
+                  </p>
+                  <span class="palette-preview__link" id="preview-link">
+                    Study the collection
+                  </span>
+                </div>
+              </div>
+              <div class="oracle-ratios" id="oracle-ratios">
+              </div>
+              <div class="oracle-result__actions">
+                <button id="apply-oracle-palette" type="button">
+                  Pour into contrast cauldron
+                </button>
+                <button class="secondary-button" id="copy-oracle-palette" type="button">
+                  Copy CSS variables
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+        <!-- Decorative divider between major sections -->
+        <div aria-hidden="true" class="medieval-divider">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            viewBox="0 0 1000 96"
+            >
+            <defs>
+              <lineargradient id="dividerFlowTwo" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stop-color="#d97732" stop-opacity="0">
+                </stop>
+                <stop offset="18%" stop-color="#d97732" stop-opacity=".34">
+                </stop>
+                <stop offset="42%" stop-color="#f3c969" stop-opacity=".8">
+                </stop>
+                <stop offset="50%" stop-color="#f8edc9" stop-opacity=".98">
+                </stop>
+                <stop offset="58%" stop-color="#f3c969" stop-opacity=".8">
+                </stop>
+                <stop offset="82%" stop-color="#d97732" stop-opacity=".34">
+                </stop>
+                <stop offset="100%" stop-color="#d97732" stop-opacity="0">
+                </stop>
+              </lineargradient>
+
+              <filter height="340%" id="dividerGlowTwo" width="150%" x="-25%" y="-120%">
+                <fegaussianblur result="softGlow" stddeviation="1.1">
+                </fegaussianblur>
+                <femerge>
+                  <femergenode in="softGlow">
+                  </femergenode>
+                  <femergenode in="SourceGraphic">
+                  </femergenode>
+                </femerge>
+              </filter>
+
+              <path
+                id="dividerFlourishTwo"
+                d="
+                M0 48
+                C110 48 196 48 270 47
+                C318 46 339 23 368 18
+                C397 13 423 26 425 45
+                C427 64 409 78 389 75
+                C369 72 357 55 364 41
+                C371 27 389 27 399 38
+                C410 50 404 66 389 68
+                C371 70 359 55 347 43
+                C334 31 318 35 316 49
+                C314 63 329 73 346 68
+                C369 62 390 47 416 47
+                C442 47 462 60 486 48
+                "
+                >
+              </path>
+            </defs>
+
+            <g
+              fill="none"
+              stroke="url(#dividerFlowTwo)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              vector-effect="non-scaling-stroke"
+              >
+              <use href="#dividerFlourishTwo">
+              </use>
+              <use href="#dividerFlourishTwo" transform="translate(1000 0) scale(-1 1)">
+              </use>
+            </g>
+
+            <g filter="url(#dividerGlowTwo)">
+              <path
+                d="
+                M500 17
+                C502 30 508 39 519 44
+                C508 49 502 58 500 73
+                C498 58 492 49 481 44
+                C492 39 498 30 500 17Z
+                "
+                fill="#f3c969"
+                >
+              </path>
+            </g>
+          </svg>
+        </div>
+        <!-- Codex: WCAG contrast guidance used by the tools -->
+        <!-- =====================================================================
+         THE CODEX: WCAG contrast guidance and official reference
+         ===================================================================== -->
+      <section aria-labelledby="codex-title" class="codex" id="codex">
+          <div class="section-heading codex-heading">
+            <div class="section-heading__title codex-heading__title">
+              <span aria-hidden="true" class="section-heading__icon codex-heading__icon">
+                <svg viewbox="0 0 96 96">
+                  <!-- Animated spellbook illustration -->
+                  <g class="spellbook-float">
+                    <!-- Left cover -->
+                    <path class="spellbook-cover spellbook-cover--left" d="M12 26
+                      C12 21 16 18 22 18
+                      C32 18 40 21 48 27
+                      V74
+                      C39 68 30 66 20 67
+                      C15 67 12 64 12 60Z">
+                    </path>
+                    <!-- Right cover -->
+                    <path class="spellbook-cover spellbook-cover--right" d="M84 26
+                      C84 21 80 18 74 18
+                      C64 18 56 21 48 27
+                      V74
+                      C57 68 66 66 76 67
+                      C81 67 84 64 84 60Z">
+                    </path>
+                    <!-- Left pages -->
+                    <path class="spellbook-pages" d="M18 26
+                      C28 25 38 28 47 34
+                      V69
+                      C38 64 29 62 20 63
+                      C18 63 16 61 16 59
+                      V30
+                      C16 28 17 27 18 26Z">
+                    </path>
+                    <!-- Right pages -->
+                    <path class="spellbook-pages" d="M78 26
+                      C68 25 58 28 49 34
+                      V69
+                      C58 64 67 62 76 63
+                      C78 63 80 61 80 59
+                      V30
+                      C80 28 79 27 78 26Z">
+                    </path>
+                    <!-- Center binding -->
+                    <path class="spellbook-binding" d="M48 27V74">
+                    </path>
+                    <!-- Page detail -->
+                    <path class="spellbook-line" d="M23 38C31 38 38 40 43 44">
+                    </path>
+                    <path class="spellbook-line" d="M73 38C65 38 58 40 53 44">
+                    </path>
+                    <path class="spellbook-line" d="M24 47C31 47 37 49 42 53">
+                    </path>
+                    <path class="spellbook-line" d="M72 47C65 47 59 49 54 53">
+                    </path>
+                    <!-- Magic glyph -->
+                    <g class="spellbook-glyph">
+                      <circle class="spellbook-glyph-ring" cx="48" cy="48" r="10">
+                      </circle>
+                      <path class="spellbook-star" d="M48 37
+                        L51 44
+                        L58 47
+                        L51 50
+                        L48 57
+                        L45 50
+                        L38 47
+                        L45 44Z">
+                      </path>
+                    </g>
+                    <!-- Sparkles -->
+                    <path class="spellbook-spark spellbook-spark--one" d="M23 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z">
+                    </path>
+                    <path class="spellbook-spark spellbook-spark--two" d="M75 11l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z">
+                    </path>
+                    <circle class="spellbook-dot spellbook-dot--one" cx="84" cy="30" r="2">
+                    </circle>
+                    <circle class="spellbook-dot spellbook-dot--two" cx="13" cy="35" r="1.6">
+                    </circle>
+                  </g>
+                </svg>
+              </span>
+              <h2 id="codex-title">
+                The Codex
+              </h2>
+            </div>
+            <p>
+              Explore WCAG color and contrast rules.
+            </p>
+          </div>
+          <div class="codex-grid">
+            <article>
+              <span aria-hidden="true" class="codex-rune">
+                Aa
+              </span>
+              <h3>
+                Normal text
+              </h3>
+              <p>
+                Text needs
+                <strong>
+                  4.5:1
+                </strong>
+                for AA and
+                <strong>
+                  7:1
+                </strong>
+                for AAA.
+              </p>
+              <small>
+                WCAG 2.2 · 1.4.3 and 1.4.6
+              </small>
+            </article>
+            <article>
+              <span aria-hidden="true" class="codex-rune">
+                A
+              </span>
+              <h3>
+                Large text
+              </h3>
+              <p>
+                Large text needs
+                <strong>
+                  3:1
+                </strong>
+                for AA and
+                <strong>
+                  4.5:1
+                </strong>
+                for AAA.
+              </p>
+              <small>
+                18 pt regular or 14 pt bold
+              </small>
+            </article>
+            <article>
+              <span aria-hidden="true" class="codex-rune">
+                ◇
+              </span>
+              <h3>
+                Controls and graphics
+              </h3>
+              <p>
+                Meaningful controls and graphics need
+                <strong>
+                  3:1
+                </strong>
+                against adjacent colors.
+              </p>
+              <small>
+                WCAG 2.2 · 1.4.11
+              </small>
+            </article>
+            <article>
+              <span aria-hidden="true" class="codex-rune">
+                ◐
+              </span>
+              <h3>
+                More than color
+              </h3>
+              <p>
+                Labels, icons, and text must support color so meaning is never color-only.
+              </p>
+              <small>
+                WCAG 2.2 · 1.4.1
+              </small>
+            </article>
+            <article>
+              <span aria-hidden="true" class="codex-rune">
+                ⌁
+              </span>
+              <h3>
+                Visible keyboard focus
+              </h3>
+              <p>
+                Interactive controls keep a clear focus outline for keyboard navigation.
+              </p>
+              <small>
+                WCAG 2.2 · 2.4.7
+              </small>
+            </article>
+          </div>
+          <div class="codex-reference">
+            <div class="codex-reference__content">
+              <span aria-hidden="true" class="codex-reference__rune">
+                §
+              </span>
+              <div>
+                <h3>
+                  Explore the official WCAG guidance
+                </h3>
+                <p>
+                  WCAG is the W3C standard for accessible web content, organized around four principles: perceivable, operable, understandable, and robust.
+                </p>
+              </div>
+            </div>
+            <a aria-label="Visit the official W3C WCAG overview in a new tab" class="codex-reference__link" href="https://www.w3.org/WAI/standards-guidelines/wcag/" rel="noopener noreferrer" target="_blank">
+              Visit the W3C WCAG overview
+              <span aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </div>
+        </section>
+      </main>
+      <!-- Site footer and informational dialog controls -->
+      <!-- =====================================================================
+       SITE FOOTER: project identity and informational dialog controls
+       ===================================================================== -->
+    <footer class="site-footer">
+        <div class="footer-identity">
+          <span class="footer-brand">
+            <svg aria-hidden="true" viewbox="0 0 64 64">
+              <path d="M24 6h16v8l-4 5v5.5c8.4 2.1 14 9.7 14 18.5 0 10.5-8.5 19-19 19S12 53.5 12 43c0-8.8 5.6-16.4 14-18.5V19l-4-5V6h2Z">
+              </path>
+              <path class="bottle-liquid" d="M17 42c4.5-3.4 9-4.8 13.5-4.1 5.1.8 9.1 4.2 16.5 2.7V43c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-.3 0-.7.1-1Z">
+              </path>
+            </svg>
+            <span>
+              <strong>
+                Alchemist's Color Lab
+              </strong>
+              <small>
+                Designed and brewed by Jill Platts ©
+                <span id="current-year">
+                </span>
+              </small>
+            </span>
+          </span>
+        </div>
+        <div aria-label="Site information" class="footer-links">
+          <button data-dialog="about-dialog" type="button">
+            About
+          </button>
+          <button data-dialog="privacy-dialog" type="button">
+            Privacy
+          </button>
+        </div>
+      </footer>
+      <!-- About dialog -->
+      <!-- =====================================================================
+       INFORMATION DIALOGS: About and Privacy
+       ===================================================================== -->
+    <dialog aria-labelledby="about-title" class="info-dialog" id="about-dialog">
+        <div class="dialog-card">
+          <button aria-label="Close About dialog" class="dialog-close" data-close-dialog="" type="button">
+            ×
+          </button>
+          <p class="eyebrow">
+            About the lab
+          </p>
+          <h2 id="about-title">
+            Welcome
+          </h2>
+          <p>
+            Alchemist's Color Lab was created to make accessible color choices easier and more enjoyable. Use the Contrast Cauldron to test color pairs, repair weak contrast, and explore WCAG guidance. The Palette Oracle can also generate interface palettes that are checked before they appear.
+          </p>
+          <h3>
+            About Me
+          </h3>
+          <p>
+            Hi, I'm Jill Platts, a developer and educator who enjoys combining technology, accessibility, and design to create small, meaningful projects. This site is a personal project built to make inclusive color design feel clear, practical, and a little more magical.
+          </p>
+        </div>
+      </dialog>
+      <!-- Privacy dialog -->
+      <dialog aria-labelledby="privacy-title" class="info-dialog" id="privacy-dialog">
+        <div class="dialog-card">
+          <button aria-label="Close Privacy Policy dialog" class="dialog-close" data-close-dialog="" type="button">
+            ×
+          </button>
+          <p class="eyebrow">
+            Privacy policy
+          </p>
+          <h2 id="privacy-title">
+            Overview
+          </h2>
+          <p>
+            Alchemist's Color Lab is a color accessibility tool for checking contrast, repairing color pairs, and generating interface palettes. Your privacy is respected.
+          </p>
+          <h3>
+            Data Collection
+          </h3>
+          <p>
+            Color checks happen in your browser and don't collect personal information. When you use the Palette Oracle, your palette description is sent to the server and an AI service so the palette can be generated. Standard web analytics may also be used to understand general site usage.
+          </p>
+        </div>
+      </dialog>
+      <!-- Live status message used for copy and action feedback -->
+      <div aria-live="polite" class="toast" id="toast" role="status">
+      </div>
+    </body>
+  </html>
